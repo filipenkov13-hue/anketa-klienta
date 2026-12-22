@@ -4,72 +4,228 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Анкета клиента — Ferapika Fit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: Arial, sans-serif; max-width: 600px; margin: 20px auto; padding: 20px; }
-    h1 { color: #d63384; }
-    label { display: block; margin-top: 15px; font-weight: bold; }
-    input, textarea, select { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; }
-    button { margin-top: 20px; padding: 12px 20px; background: #d63384; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; }
-    button:hover { background: #b02a6d; }
-    #status { margin-top: 15px; font-weight: bold; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Manrope', Arial, sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(160deg, #ffe3ef 0%, #ffd6e8 35%, #f3d9ff 100%);
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px 48px;
+      color: #3d2a35;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 560px;
+      background: #fff;
+      border-radius: 28px;
+      box-shadow: 0 24px 60px rgba(214, 51, 132, 0.18);
+      padding: 36px 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #fff0f6;
+      color: #d63384;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.25;
+      background: linear-gradient(90deg, #d63384, #9b2c86);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: #8a6b7a;
+      margin-bottom: 28px;
+    }
+
+    .question { margin-bottom: 22px; }
+
+    .q-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .q-num {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff6fae, #d63384);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 15px;
+      color: #3d2a35;
+      background: #fdf6f9;
+      border: 2px solid #f3d3e2;
+      border-radius: 14px;
+      padding: 12px 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    textarea { resize: vertical; min-height: 74px; }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: #d63384;
+      box-shadow: 0 0 0 4px rgba(214, 51, 132, 0.12);
+      background: #fff;
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 16px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, #ff6fae, #d63384);
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(214, 51, 132, 0.35);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 32px rgba(214, 51, 132, 0.4); }
+    .submit-btn:active { transform: translateY(0); }
+    .submit-btn:disabled { opacity: 0.6; cursor: wait; transform: none; }
+
+    #status {
+      margin-top: 16px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 15px;
+      min-height: 20px;
+    }
+
+    .note {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 13px;
+      color: #a88a98;
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 28px 20px; border-radius: 22px; }
+      h1 { font-size: 22px; }
+    }
   </style>
 </head>
 <body>
-  <h1>💗 Анкета клиента — Ferapika Fit</h1>
-  <p>Давай познакомимся</p>
+  <div class="card">
+    <span class="badge">💗 Ferapika Fit</span>
+    <h1>Анкета клиента</h1>
+    <p class="subtitle">Давай познакомимся — заполни анкету, и я составлю для тебя план тренировок</p>
 
-  <form id="clientForm">
-    <label>1. Как тебя зовут?</label>
-    <input type="text" name="Имя" required>
+    <form id="clientForm">
+      <div class="question">
+        <div class="q-label"><span class="q-num">1</span>Как тебя зовут?</div>
+        <input type="text" name="Имя" placeholder="Твоё имя" required>
+      </div>
 
-    <label>2. Сколько тебе лет?</label>
-    <input type="number" name="Возраст" required>
+      <div class="question">
+        <div class="q-label"><span class="q-num">2</span>Сколько тебе лет?</div>
+        <input type="number" name="Возраст" placeholder="Например, 25" min="10" max="99" required>
+      </div>
 
-    <label>3. Главная цель тренировок?</label>
-    <input type="text" name="Цель" required>
+      <div class="question">
+        <div class="q-label"><span class="q-num">3</span>Какая у тебя главная цель тренировок?</div>
+        <input type="text" name="Цель" placeholder="Похудение, тонус, рельеф..." required>
+      </div>
 
-    <label>4. Был ли опыт занятий спортом?</label>
-    <textarea name="Опыт" rows="2"></textarea>
+      <div class="question">
+        <div class="q-label"><span class="q-num">4</span>Был ли у тебя раньше опыт занятий спортом или фитнесом?</div>
+        <textarea name="Опыт" placeholder="Расскажи кратко"></textarea>
+      </div>
 
-    <label>5. Травмы, заболевания, противопоказания?</label>
-    <textarea name="Противопоказания" rows="2"></textarea>
+      <div class="question">
+        <div class="q-label"><span class="q-num">5</span>Есть ли травмы, заболевания или противопоказания к нагрузкам?</div>
+        <textarea name="Противопоказания" placeholder="Если нет — напиши «нет»"></textarea>
+      </div>
 
-    <label>6. Повседневная активность?</label>
-    <select name="Активность">
-      <option>В основном сижу</option>
-      <option>Много хожу</option>
-      <option>Активная работа / много движения</option>
-      <option>Другое</option>
-    </select>
+      <div class="question">
+        <div class="q-label"><span class="q-num">6</span>Какая у тебя повседневная активность?</div>
+        <select name="Активность">
+          <option>В основном сижу</option>
+          <option>Много хожу</option>
+          <option>Активная работа / много движения</option>
+          <option>Другое</option>
+        </select>
+      </div>
 
-    <label>7. Как бы ты описала своё питание?</label>
-    <textarea name="Питание" rows="2"></textarea>
+      <div class="question">
+        <div class="q-label"><span class="q-num">7</span>Как бы ты описала своё питание?</div>
+        <textarea name="Питание" placeholder="Что ешь обычно, есть ли ограничения"></textarea>
+      </div>
 
-    <label>8. Сколько раз в неделю планируешь тренироваться?</label>
-    <select name="Тренировки в неделю">
-      <option>1 раз в неделю</option>
-      <option>2 раза в неделю</option>
-      <option>3 раза в неделю</option>
-    </select>
+      <div class="question">
+        <div class="q-label"><span class="q-num">8</span>Сколько раз в неделю планируешь тренироваться?</div>
+        <select name="Тренировки в неделю">
+          <option>1 раз в неделю</option>
+          <option>2 раза в неделю</option>
+          <option>3 раза в неделю</option>
+        </select>
+      </div>
 
-    <label>9. Где планируешь заниматься и какое оборудование есть?</label>
-    <textarea name="Место и оборудование" rows="2"></textarea>
+      <div class="question">
+        <div class="q-label"><span class="q-num">9</span>Где планируешь заниматься и какое оборудование есть?</div>
+        <textarea name="Место и оборудование" placeholder="Дом, зал, гантели, резинки..."></textarea>
+      </div>
 
-    <label>10. На какие зоны хочешь сделать акцент?</label>
-    <textarea name="Акцент" rows="2"></textarea>
+      <div class="question">
+        <div class="q-label"><span class="q-num">10</span>На какие группы мышц или зоны хочешь сделать акцент?</div>
+        <textarea name="Акцент" placeholder="Ягодицы, пресс, спина..."></textarea>
+      </div>
 
-    <button type="submit">Отправить анкету тренеру 💗</button>
-    <p id="status"></p>
-  </form>
+      <button type="submit" class="submit-btn">Отправить анкету тренеру 💗</button>
+      <p id="status"></p>
+    </form>
+
+    <p class="note">Твои ответы будут отправлены тренеру в Telegram</p>
+  </div>
 
   <script>
     document.getElementById('clientForm').addEventListener('submit', async function(e) {
-      e.preventDefault(); // отменяем стандартную отправку формы
+      e.preventDefault();
       const status = document.getElementById('status');
+      const btn = this.querySelector('.submit-btn');
+      btn.disabled = true;
       status.textContent = 'Отправляем...';
-      status.style.color = 'gray';
+      status.style.color = '#8a6b7a';
 
-      // собираем ответы из формы в объект
       const formData = new FormData(this);
       const answers = {};
       formData.forEach((value, key) => { answers[key] = value; });
@@ -83,15 +239,17 @@
 
         if (response.ok) {
           status.textContent = '✅ Анкета отправлена! Спасибо 💗';
-          status.style.color = 'green';
+          status.style.color = '#1a9e5c';
           this.reset();
         } else {
           status.textContent = '❌ Ошибка отправки. Попробуйте ещё раз.';
-          status.style.color = 'red';
+          status.style.color = '#d63384';
         }
       } catch (err) {
         status.textContent = '❌ Ошибка соединения.';
-        status.style.color = 'red';
+        status.style.color = '#d63384';
+      } finally {
+        btn.disabled = false;
       }
     });
   </script>
